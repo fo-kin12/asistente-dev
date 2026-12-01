@@ -129,18 +129,31 @@ Pregunta: {pregunta}
 
 **Rúbrica por caso (0 a 2):** 2 = cumple la respuesta esperada, en máximo tres viñetas y con la fuente · 1 = parcial (por ejemplo, contenido correcto pero sin fuente o con más viñetas) · 0 = no cumple, inventa un dato o responde el tema fuera del entrenamiento. Se anota también el tiempo de respuesta en segundos.
 
-**Resultados (llenar al ejecutar)**
+**Material de consulta usado (igual para todas):** la sesión de IA es los martes, 1 hora con el clan y el TL; la semana tiene video del tema, trabajo en Moodle y sesión con el clan; la evidencia se entrega en la Tarea de Moodle de la semana. A propósito **no** incluye la fecha límite, para probar el caso 3.
 
-| Caso | A: puntos | A: seg | B: puntos | B: seg | C: puntos | C: seg |
-|------|:-:|:-:|:-:|:-:|:-:|:-:|
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
-| 4 | | | | | | |
-| 5 | | | | | | |
-| **Total / 10** | | | | | | |
+**Resultados (1 de diciembre de 2026)**
 
-Con los resultados se ajustan la **calidad** (puntos) y la **latencia** (promedio de segundos) en `js/matriz.js` y se vuelve a calcular.
+| Caso | A: Claude Haiku 5.5 | A: seg | B: Gemma 4 26B A4B | B: seg | C |
+|------|:-:|:-:|:-:|:-:|:-:|
+| 1 · Sesión de IA | 2 | 1,3 | 2 | 9,2 | — |
+| 2 · Entrega de evidencia | 2 | 1,9 | 2 | 11,7 | — |
+| 3 · Fecha límite | 2 | 1,9 | 2 | 15,1 | — |
+| 4 · «¿Y lo de mañana?» | 1 | 2,9 | 1 | 37,3 | — |
+| 5 · Partido del domingo | 2 | 1,7 | 2 | 20,5 | — |
+| **Total / 10 · promedio** | **9** | **1,9** | **9** | **18,8** | sin ejecutar |
+
+**Qué mostraron:**
+- Ambos respondieron bien, con la fuente, en los casos 1, 2 y 5. En el caso 3 dijeron que no tenían el dato, sin inventarlo, aunque ninguno sugirió preguntarle al TL.
+- **Los dos fallaron el caso 4:** respondieron (Claude supuso el día; Gemma dijo «No tengo esa información») en vez de pedir que el coder precise. La plantilla del Trayecto 1 necesita una línea como «Si la pregunta es ambigua, pide que la precise».
+- Con estos cinco casos la **calidad empata** (9/10). La diferencia fuerte está en la **latencia**: Claude respondió unas 10 veces más rápido, lo que confirma su 5 en latencia frente al 3 de las opciones abiertas.
+
+**Cómo se ejecutó y sus límites:**
+- **A:** Claude Haiku 5.5 en claude.ai (chat incógnito), no por la API, así que el chat agrega sus propias instrucciones.
+- **B:** Gemma 4 26B A4B (pesos abiertos, del tamaño que se puede alojar en un servidor propio) en Google AI Studio, con razonamiento «High». No corrió en nuestro servidor: la calidad sí sirve como referencia, pero el tiempo no es el que tendríamos en nuestro hardware. AI Studio deja la búsqueda en Google siempre activa para Gemma.
+- **C:** no se ejecutó porque no teníamos una cuenta en un intermediario. Su puntaje sigue siendo una estimación.
+- Una pregunta por chat, sin historial, con el mismo texto exacto.
+
+**Conclusión:** los resultados no cambian los puntajes de la matriz. La decisión se mantiene: **A**.
 
 ## Fuentes
 

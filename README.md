@@ -166,7 +166,7 @@ El chat vive dentro de una **ventana de editor de código**, el entorno natural 
 - [x] Cuatro criterios con pesos que suman 1 y una decisión justificada con los números
 - [x] Análisis de sensibilidad: con otros pesos cambia la decisión
 - [x] Prueba con la misma plantilla de prompt y los cinco casos del Trayecto 1
-- [ ] Ejecutar los cinco casos en las tres opciones y llenar la tabla de resultados
+- [x] Casos ejecutados: Claude Haiku 9/10 (1,9 s) y Gemma 26B 9/10 (18,8 s); el intermediario sigue estimado
 
 ## Prueba con otro equipo
 

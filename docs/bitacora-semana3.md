@@ -87,15 +87,35 @@ function elegir(opciones, pesos, minimo) {
 
 **Aprendizaje clave:** la matriz no dice cuál es el mejor modelo, sino cuál encaja mejor con nuestras prioridades. Las decisiones de la semana 2 (ocultar datos antes de enviar) cambiaron la puntuación de privacidad de la opción comercial, así que las semanas se conectan entre sí.
 
-## 5. Pendientes
+## 5. Ejecución de los cinco casos
 
-- [ ] Ejecutar los cinco casos en A, B y C y llenar la tabla de resultados. Los puntajes de calidad y latencia son estimaciones con base en documentación, no mediciones propias.
-- [ ] Recalcular con `npm run matriz` después de las pruebas.
+**Cómo:** envié la misma plantilla, con el mismo material de consulta, una pregunta por chat y sin historial:
+- **A, Claude Haiku 5.5:** en claude.ai, en chat incógnito.
+- **B, Gemma 4 26B A4B** (pesos abiertos, del tamaño que se puede alojar en un servidor propio): en Google AI Studio, en chat temporal.
+- **C:** no se ejecutó porque no teníamos una cuenta en un intermediario. Su puntaje sigue siendo una estimación.
+
+| | Claude Haiku 5.5 | Gemma 4 26B A4B |
+|---|:-:|:-:|
+| Puntos (de 10) | 9 | 9 |
+| Tiempo promedio | 1,9 s | 18,8 s |
+
+**Hallazgos:**
+- Los dos fallaron el caso 4 («¿Y lo de mañana?»): respondieron en vez de pedir que el coder precise. La plantilla del Trayecto 1 necesita una instrucción para preguntas ambiguas.
+- La calidad empató; la latencia confirma la ventaja de A.
+- La decisión no cambia: **A**.
+
+**Límites:**
+- Claude se probó en claude.ai, no por la API.
+- Gemma corrió en los servidores de Google con búsqueda en Google obligatoria, no en nuestro servidor.
+
+## 6. Pendientes (fuera del reto)
+
 - [ ] Responder el *Review de la semana* (pestaña 🏁 Cierre).
 
-## 6. Herramientas
+## 7. Herramientas
 
 - Moodle Riwi (laboratorios embebidos, sin instalar nada).
 - Node.js para ejecutar `js/matriz.js`.
+- claude.ai (chat incógnito) y Google AI Studio (chat temporal) para ejecutar los cinco casos.
 - Búsqueda web para precios, políticas de privacidad y estado de los modelos.
 - Asistencia de IA (Claude) para resolver los laboratorios, investigar y redactar. Los pesos y la decisión deben ser revisados por el clan.
