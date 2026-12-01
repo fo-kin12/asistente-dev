@@ -5,7 +5,8 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node tests/reglas.test.js"
+    "test": "node tests/reglas.test.js",
+    "matriz": "node js/matriz.js"
   },
   "engines": {
     "node": ">=18"

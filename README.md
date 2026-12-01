@@ -58,6 +58,22 @@ Pruebas (las 7 misiones del laboratorio y 6 propias para devs):
 node tests/reglas.test.js
 ```
 
+## Semana 3 · Ecosistema de modelos y proveedores
+
+**Reto:** «La matriz de selección del asistente». La evidencia es la matriz de selección de proveedor: 📄 **[MATRIZ_SELECCION.md](MATRIZ_SELECCION.md)**. Bitácora del reto: [docs/bitacora-semana3.md](docs/bitacora-semana3.md).
+
+| Opción | Puntaje | Privacidad ≥ 4 |
+|---|:-:|:-:|
+| **A. Claude por API directa (la actual)** | **4,00** | ✅ |
+| B. Modelo abierto en servidor propio | 3,70 | ✅ |
+| C. Modelo abierto vía intermediario (ZDR) | 3,50 | ❌ |
+
+Pesos: calidad 0,35 · privacidad 0,35 · costo 0,15 · latencia 0,15. **Decisión:** mantener Claude. Si el código de un equipo no pudiera salir de su red, ganaría el modelo en servidor propio.
+
+```bash
+npm run matriz   # puntajes, ranking y elección en 5 escenarios de pesos
+```
+
 ## Estructura
 
 ```
@@ -69,10 +85,14 @@ asistente-ia/
 ├── css/styles.css      # diseño y ciclo automático de estados (solo CSS)
 ├── js/reglas.js        # semana 2: protegerDatos, requiereHumano, aviso
 ├── js/app.js           # conecta el formulario con las reglas y con el servidor
+├── js/matriz.js        # semana 3: matriz de selección de proveedor
 ├── tests/reglas.test.js
 ├── DECISIONES.md       # semana 2: evidencia (lista de decisiones)
+├── MATRIZ_SELECCION.md # semana 3: evidencia (matriz de selección)
 ├── README.md
-└── docs/presentacion-semana1.pdf
+└── docs/
+    ├── presentacion-semana1.pdf
+    └── bitacora-semana3.md
 ```
 
 ## Presentación
@@ -138,6 +158,15 @@ El chat vive dentro de una **ventana de editor de código**, el entorno natural 
 - [x] Detecta temas de alto impacto y deriva a una persona
 - [x] El aviso cuenta y nombra las fuentes; sin fuentes, advierte
 - [x] Las reglas funcionan en la interfaz y tienen pruebas
+
+## Checklist semana 3
+
+- [x] Práctica «¿Qué tipo de opción es?» (7/7) y laboratorio de la matriz (5/5 misiones)
+- [x] Tres opciones comparadas: comercial por API, abierto en servidor propio, intermediario
+- [x] Cuatro criterios con pesos que suman 1 y una decisión justificada con los números
+- [x] Análisis de sensibilidad: con otros pesos cambia la decisión
+- [x] Protocolo con el mismo prompt (`SISTEMA`) y cinco casos de prueba
+- [ ] Ejecutar los cinco casos en las tres opciones y llenar la tabla de resultados
 
 ## Prueba con otro equipo
 
