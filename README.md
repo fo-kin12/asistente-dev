@@ -165,7 +165,7 @@ El chat vive dentro de una **ventana de editor de código**, el entorno natural 
 - [x] Tres opciones comparadas: comercial por API, abierto en servidor propio, intermediario
 - [x] Cuatro criterios con pesos que suman 1 y una decisión justificada con los números
 - [x] Análisis de sensibilidad: con otros pesos cambia la decisión
-- [x] Protocolo con el mismo prompt (`SISTEMA`) y cinco casos de prueba
+- [x] Prueba con la misma plantilla de prompt y los cinco casos del Trayecto 1
 - [ ] Ejecutar los cinco casos en las tres opciones y llenar la tabla de resultados
 
 ## Prueba con otro equipo

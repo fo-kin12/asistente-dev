@@ -73,7 +73,7 @@ function elegir(opciones, pesos, minimo) {
 4. **Asigné pesos** (calidad 0,35, privacidad 0,35, costo 0,15, latencia 0,15) y una regla dura de privacidad ≥ 4.
 5. **Programé la matriz** reutilizando las funciones del laboratorio, con validación de que los pesos sumen 1. Se ejecuta con `npm run matriz`.
 6. **Hice el análisis de sensibilidad** con cinco escenarios de pesos.
-7. **Diseñé la prueba con el mismo caso:** el prompt `SISTEMA` de `server.js`, la pregunta ya protegida y cinco casos de desarrollo, con una rúbrica de 0 a 2.
+7. **Armé la prueba con el mismo caso**, como pide el reto: la **plantilla de prompt y los cinco casos del Trayecto 1** (T1 · Semana 3, sacados del laboratorio «Tu plantilla de prompt con cinco casos» en Moodle): con fuente, formato, dato que no tiene, pregunta ambigua y fuera de tema. Les agregué una rúbrica de 0 a 2.
 
 **Resultado:**
 

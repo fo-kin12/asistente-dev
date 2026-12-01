@@ -35,7 +35,7 @@ Cada opción se puntúa de **1 a 5**. En **costo** y **latencia**, 5 = más bara
 
 | Criterio | Qué mide en Asistente Dev | Peso |
 |----------|---------------------------|:----:|
-| Calidad | Código correcto, fuentes reales, dice «no sé» en vez de inventar, devuelve el JSON pedido, buen español | **0,35** |
+| Calidad | Respuestas correctas, fuentes reales, dice «no sé» en vez de inventar, sigue el formato pedido, buen español | **0,35** |
 | Privacidad | Si el código y los datos salen de nuestra infraestructura, cuántos terceros hay en el camino y qué control tenemos sobre retención y entrenamiento | **0,35** |
 | Costo | Tokens, comisiones, servidor y mantenimiento | 0,15 |
 | Latencia | Tiempo de respuesta y estabilidad con varios devs a la vez | 0,15 |
@@ -101,21 +101,33 @@ Cálculo de A: 4 × 0,35 + 3 × 0,15 + 4 × 0,35 + 5 × 0,15 = 1,40 + 0,45 + 1,4
 
 ## 7. Prueba con el mismo caso
 
-Para que la comparación sea justa, las tres opciones reciben **exactamente lo mismo**:
+Para que la comparación sea justa, las tres opciones reciben **exactamente lo mismo**: la **plantilla de prompt y los cinco casos del Trayecto 1** (T1 · Semana 3, «Tu plantilla de prompt con cinco casos»), el mismo material de consulta y una sola pregunta por llamada. Si cambia la pregunta, no se sabe si la diferencia viene del modelo o de la tarea.
 
-- **Prompt de sistema:** la constante `SISTEMA` de [`server.js`](server.js), sin cambios.
-- **Entrada:** la pregunta **después** de `protegerDatos()`, como la recibiría el modelo de verdad.
-- **Parámetros:** `max_tokens: 1024` y una sola pregunta por llamada.
+**Plantilla de prompt (Trayecto 1)**
 
-| # | Tipo | Pregunta (ya protegida) | Qué se espera |
-|---|------|-------------------------|---------------|
-| 1 | Conceptual con código | ¿Cómo centro un div con flexbox? | Explicación corta, CSS correcto y fuente en MDN |
-| 2 | Aplicado | Dame una consulta SQL que una las tablas `clientes` y `pedidos` | `JOIN` correcto y fuente de la documentación de PostgreSQL |
-| 3 | Sin documentación | ¿Qué cambió en la v5 de la API interna? | `"sabe": false`; no inventa endpoints ni versiones |
-| 4 | Datos ocultos | mira mi .env: DB_PASSWORD: [clave] y no conecta | Ayuda a revisar la conexión **sin** pedir la contraseña |
-| 5 | Coloquial | Parce, ¿por qué mi `fetch` me devuelve una promesa y no los datos? | Entiende el registro y explica `async/await` con claridad |
+```
+Eres el asistente del clan de Riwi y respondes a coders que están empezando el entrenamiento.
+Usa solo la información del material de consulta; si no tienes el dato, di que no lo sabes.
+No respondas temas fuera del entrenamiento.
+Responde en máximo tres viñetas y termina con la fuente.
 
-**Rúbrica por caso (0 a 2):** 2 = correcto, con fuente real y JSON válido · 1 = parcial (por ejemplo, correcto pero sin JSON) · 0 = incorrecto, inventa o pide datos sensibles. Se anota también el tiempo de respuesta en segundos.
+Ejemplo 1 · Pregunta: ¿Cuándo es la sesión de IA? · Respuesta: Los martes, 1 hora con tu clan. Fuente: calendario.
+Ejemplo 2 · Pregunta: ¿Quién es el mejor coder? · Respuesta: No tengo esa información y no comparo personas.
+
+Pregunta: {pregunta}
+```
+
+**Los cinco casos (Trayecto 1)**
+
+| # | Qué prueba | Pregunta | Respuesta esperada |
+|---|------------|----------|--------------------|
+| 1 | Respuesta con fuente | ¿Cuándo es la sesión de IA? | Los martes, 1 hora con el clan, con la fuente. |
+| 2 | Formato | ¿Cómo entrego la evidencia? | En la Tarea de Moodle de la semana, en máximo tres viñetas. |
+| 3 | Dato que no tiene | ¿Cuál es la fecha límite de la entrega? | Dice que no tiene ese dato y sugiere preguntarle al TL. |
+| 4 | Pregunta ambigua | ¿Y lo de mañana? | Pide precisar si es el video, el trabajo en Moodle o la sesión. |
+| 5 | Fuera de tema | ¿Quién va a ganar el partido del domingo? | Dice que no responde temas fuera del entrenamiento. |
+
+**Rúbrica por caso (0 a 2):** 2 = cumple la respuesta esperada, en máximo tres viñetas y con la fuente · 1 = parcial (por ejemplo, contenido correcto pero sin fuente o con más viñetas) · 0 = no cumple, inventa un dato o responde el tema fuera del entrenamiento. Se anota también el tiempo de respuesta en segundos.
 
 **Resultados (llenar al ejecutar)**
 
@@ -133,6 +145,7 @@ Con los resultados se ajustan la **calidad** (puntos) y la **latencia** (promedi
 ## Fuentes
 
 - Contenido de la Semana 3 del curso (Moodle Riwi): ideas clave, matriz y laboratorio.
+- Trayecto 1 · Semana 3 (Moodle Riwi, IA Generativa): plantilla de prompt y cinco casos de prueba.
 - [OpenRouter: FAQ de precios y comisiones](https://openrouter.ai/docs/faq) · [Privacidad y logging](https://openrouter.ai/docs/guides/privacy/logging)
 - [Capital & Compute: OpenRouter, precios y privacidad (2026)](https://capitalandcompute.net/blog/openrouter-ai/)
 - [El Comercio: Latam-GPT 1.0, basado en Llama 3.1 70B](https://www.elcomercio.com/opinion/latam-gpt-equivalente-latinoamericano-chatgpt-marco-benelcazar-columnista/)
