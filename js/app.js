@@ -238,7 +238,8 @@ async function revisarConexion() {
     const r = await fetch("/api/estado");
     const d = r.ok ? await r.json() : null;
     conectado = Boolean(d && d.conectado);
-    insignia.textContent = conectado ? "● Claude conectado" : (d ? "○ Falta la clave" : "○ Modo maqueta");
+    insignia.textContent = conectado ? "● Claude conectado" : (d ? "○ Claude sin configurar" : "○ Modo maqueta");
+    insignia.title = d && d.problema ? d.problema : (d ? "" : "Arranca el servidor con npm start y abre http://localhost:3000");
   } catch {
     conectado = false;
     insignia.textContent = "○ Modo maqueta";

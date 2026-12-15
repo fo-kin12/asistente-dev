@@ -5,6 +5,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
+    "diagnostico": "node diagnostico.js",
     "test": "node tests/reglas.test.js",
     "matriz": "node js/matriz.js"
   },

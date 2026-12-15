@@ -31,6 +31,25 @@ npm start        # o: node server.js
 
 > Si abres la página con Live Server o sin clave, funciona en **modo maqueta** (respuestas de ejemplo).
 
+### ¿No funciona? Ejecuta el diagnóstico
+
+```bash
+npm run diagnostico
+```
+
+Revisa Node.js, el archivo `.env` y la clave (sin mostrarla), y hace una pregunta mínima a Claude. Te dice exactamente qué corregir:
+
+| Mensaje | Qué hacer |
+|---|---|
+| No encontré el archivo .env | Copia `.env.example`, renombra la copia a `.env` (en la carpeta del proyecto, junto a `server.js`) |
+| El archivo se llama «.env.txt» | Windows oculta la extensión: renómbralo a `.env` |
+| Todavía tiene el texto de ejemplo | Reemplaza `pon-aqui-tu-clave` por tu clave y **guarda** (Ctrl+S) |
+| La clave no es válida o fue revocada | Crea una clave nueva en platform.claude.com y pégala completa |
+| Tu cuenta no tiene saldo | Agrega créditos en platform.claude.com (Billing) |
+| No pudo conectarse a internet | Revisa la conexión, el proxy o el antivirus |
+
+Recuerda: después de cambiar el `.env`, **detén el servidor (Ctrl+C) y vuelve a ejecutar `npm start`**, y abre **http://localhost:3000** (no Live Server).
+
 **Qué hace el servidor:**
 - Vuelve a aplicar las reglas de la semana 2: oculta datos y no envía a Claude los temas de alto impacto.
 - Le da a Claude sus instrucciones (prompt de sistema): respuestas cortas, citar documentación oficial, decir «no sé» en vez de inventar, no decidir sobre personas, salud, dinero ni producción.
@@ -80,7 +99,8 @@ npm run matriz   # puntajes, ranking y elección en 5 escenarios de pesos
 asistente-ia/
 ├── server.js           # servidor: reglas + conexión segura con Claude
 ├── .env.example        # plantilla para tu clave (el .env real no se sube)
-├── package.json        # npm start / npm test
+├── diagnostico.js      # npm run diagnostico: revisa la conexión con Claude
+├── package.json        # npm start / npm test / npm run diagnostico
 ├── index.html          # la interfaz (estados, formulario, reglas visibles)
 ├── css/styles.css      # diseño y ciclo automático de estados (solo CSS)
 ├── js/reglas.js        # semana 2: protegerDatos, requiereHumano, aviso

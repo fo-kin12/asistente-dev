@@ -18,14 +18,21 @@ const path = require("node:path");
 const { protegerDatos, motivoHumano } = require("./js/reglas.js");
 
 // ---------- 1. Configuración desde .env ----------
+// Tolera lo que suele pasar en Windows: BOM al inicio, saltos \r\n,
+// espacios antes o después de la clave y comillas.
+// Lo que diga el .env manda sobre variables viejas del sistema.
 function cargarEnv(archivo) {
-  if (!fs.existsSync(archivo)) return;
-  for (const linea of fs.readFileSync(archivo, "utf8").split(/\r?\n/)) {
-    const m = linea.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
-    if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, "");
+  if (!fs.existsSync(archivo)) return false;
+  const texto = fs.readFileSync(archivo, "utf8").replace(/^\uFEFF/, "");
+  for (const linea of texto.split(/\r?\n/)) {
+    const m = linea.match(/^\s*(?:export\s+)?([A-Za-z0-9_]+)\s*=\s*(.*)$/);
+    if (!m) continue;
+    process.env[m[1]] = m[2].trim().replace(/^(["'])(.*)\1$/, "$2").trim();
   }
+  return true;
 }
-cargarEnv(path.join(__dirname, ".env"));
+const RUTA_ENV = path.join(__dirname, ".env");
+const ENV_ENCONTRADO = cargarEnv(RUTA_ENV);
 
 const CONFIG = {
   clave:   process.env.ANTHROPIC_API_KEY || "",
@@ -35,6 +42,47 @@ const CONFIG = {
   puerto:  Number(process.env.PORT) || 3000,
   host:    process.env.HOST || "127.0.0.1",   // solo tu computador, por defecto
 };
+
+// ---------- Diagnóstico: qué impide conectar con Claude ----------
+// Nunca muestra la clave: solo dice qué está mal y cómo arreglarlo.
+function problemasDeConfig() {
+  const p = [];
+  const [mayor] = process.versions.node.split(".").map(Number);
+  if (typeof fetch !== "function" || mayor < 18) {
+    p.push(`Tu Node.js es la versión ${process.versions.node}. Necesitas la 18 o superior: descárgala en https://nodejs.org`);
+  }
+  if (!ENV_ENCONTRADO) {
+    if (fs.existsSync(RUTA_ENV + ".txt")) {
+      p.push("El archivo se llama «.env.txt». Renómbralo a «.env» (Windows oculta la extensión .txt).");
+    } else {
+      p.push(`No encontré el archivo .env en ${__dirname}. Copia .env.example, renombra la copia a «.env» y pon tu clave.`);
+    }
+    return p;
+  }
+  const clave = CONFIG.clave;
+  if (!clave) p.push("El archivo .env no tiene la línea ANTHROPIC_API_KEY=tu-clave.");
+  else if (/pon-aqui|tu-clave/i.test(clave)) p.push("El .env todavía tiene el texto de ejemplo: reemplázalo por tu clave real.");
+  else {
+    if (/\s/.test(clave)) p.push("La clave tiene espacios o saltos de línea en medio: cópiala de nuevo, completa y en una sola línea.");
+    if (!clave.startsWith("sk-ant-")) p.push("Aviso: las claves de la API de Claude normalmente empiezan por «sk-ant-». Revisa que copiaste la clave completa.");
+  }
+  return p;
+}
+
+// Traduce los errores de la API a algo que se pueda arreglar
+function explicarError(e) {
+  const m = String(e.message || "");
+  if (e.status === 401) return "La clave de API no es válida o fue revocada. Crea una nueva en https://platform.claude.com y pégala en .env.";
+  if (e.status === 400 && /credit|balance|billing/i.test(m)) return "Tu cuenta de la API no tiene saldo. Agrega créditos en https://platform.claude.com (Billing).";
+  if (e.status === 403) return "Tu clave no tiene permiso para usar la API o este modelo. Revisa tu cuenta en https://platform.claude.com.";
+  if (e.status === 404) return `El modelo «${CONFIG.modelo}» no existe o no está disponible para tu cuenta. Cambia CLAUDE_MODEL en .env.`;
+  if (e.status === 429) return "Demasiadas preguntas seguidas o límite de uso alcanzado. Espera un momento.";
+  if (e.status === 529 || e.status === 503) return "La API de Claude está saturada en este momento. Intenta en unos minutos.";
+  if (/fetch failed|ENOTFOUND|ECONNREFUSED|ETIMEDOUT|certificate/i.test(m + " " + (e.cause?.code || ""))) {
+    return "El servidor no pudo conectarse a internet (api.anthropic.com). Revisa tu conexión, proxy o antivirus.";
+  }
+  return `La API de Claude respondió con un error${e.status ? " " + e.status : ""}: ${m}`;
+}
 
 // ---------- 2. Instrucciones para Claude (prompt de sistema) ----------
 // Aquí viven las decisiones de diseño de las semanas 1 y 2.
@@ -154,19 +202,16 @@ async function manejarPregunta(req, res) {
   const segura = protegerDatos(pregunta);
   if (motivo) return enviarJSON(res, 200, { tipo: "humano", motivo, pregunta: segura });
 
-  if (!CONFIG.clave) {
-    return enviarJSON(res, 503, { error: "Falta ANTHROPIC_API_KEY en el archivo .env del servidor." });
-  }
+  const problemas = problemasDeConfig().filter((x) => !x.startsWith("Aviso"));
+  if (problemas.length) return enviarJSON(res, 503, { error: problemas[0] });
 
   try {
     const r = await preguntarAClaude(segura);
     return enviarJSON(res, 200, { tipo: r.sabe ? "respuesta" : "no-sabe", pregunta: segura, ...r });
   } catch (e) {
     // No se registra el contenido de la pregunta (privacidad)
-    console.error(`[Claude] error ${e.status || ""}: ${e.message}`);
-    const msg = e.status === 401 ? "La clave de API no es válida. Revisa tu archivo .env."
-              : e.status === 429 ? "Demasiadas preguntas seguidas. Espera un momento e intenta de nuevo."
-              : "No pude hablar con Claude en este momento. Intenta de nuevo.";
+    const msg = explicarError(e);
+    console.error(`✘ Claude: ${msg}`);
     return enviarJSON(res, 502, { error: msg });
   }
 }
@@ -190,7 +235,8 @@ function servirArchivo(req, res) {
 const servidor = http.createServer((req, res) => {
   if (req.method === "POST" && req.url === "/api/preguntar") return manejarPregunta(req, res);
   if (req.method === "GET" && req.url === "/api/estado") {
-    return enviarJSON(res, 200, { conectado: Boolean(CONFIG.clave), modelo: CONFIG.modelo });
+    const problemas = problemasDeConfig().filter((x) => !x.startsWith("Aviso"));
+    return enviarJSON(res, 200, { conectado: problemas.length === 0, modelo: CONFIG.modelo, problema: problemas[0] || "" });
   }
   if (req.method === "GET") return servirArchivo(req, res);
   res.writeHead(405); res.end();
@@ -198,11 +244,12 @@ const servidor = http.createServer((req, res) => {
 
 if (require.main === module) {
   servidor.listen(CONFIG.puerto, CONFIG.host, () => {
-    console.log(`Asistente Dev en http://localhost:${CONFIG.puerto}`);
-    console.log(CONFIG.clave
-      ? `Conectado a Claude (${CONFIG.modelo}).`
-      : "⚠ Falta ANTHROPIC_API_KEY en .env: la página funcionará en modo maqueta.");
+    console.log(`\nAsistente Dev en http://localhost:${CONFIG.puerto}  (ábrelo en el navegador, no con Live Server)`);
+    const problemas = problemasDeConfig();
+    if (problemas.length === 0) console.log(`✔ Clave cargada. Modelo: ${CONFIG.modelo}. Prueba la conexión con: npm run diagnostico`);
+    problemas.forEach((x) => console.log((x.startsWith("Aviso") ? "⚠ " : "✘ ") + x));
   });
 }
 
-module.exports = { servidor, interpretar, SISTEMA };
+module.exports = { servidor, interpretar, SISTEMA, CONFIG, RUTA_ENV, ENV_ENCONTRADO,
+                   problemasDeConfig, explicarError, preguntarAClaude };
