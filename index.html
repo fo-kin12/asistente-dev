@@ -58,13 +58,13 @@
           <span class="pestana">docs/</span>
         </div>
         <span class="estado-conexion" id="estado-conexion" role="status">○ Modo maqueta</span>
-        <a class="humano" href="#mentor">🙋 Hablar con un mentor</a>
+        <a class="humano" href="#mentor" title="Una persona del equipo: el mentor senior de turno, por el canal #ayuda-dev">🙋 Hablar con el mentor senior</a>
       </header>
 
       <!-- Aviso de límites: siempre visible, con estilo de advertencia de linter -->
       <p class="aviso" role="note">
         <span class="aviso-icono" aria-hidden="true">⚠</span>
-        <span>Respuestas generadas con IA: pueden contener errores. Prueba el código y revisa la fuente antes de usarlo en producción.</span>
+        <span><strong>Soy una IA y puedo equivocarme.</strong> No ejecuto tu código, no veo tus repositorios ni tus bases de datos, y no decido sobre personas, salud, dinero ni cambios en producción. Prueba el código y revisa la fuente antes de usarlo.</span>
       </p>
 
       <div class="estados">
@@ -121,7 +121,7 @@
             <p>Prefiero no inventar endpoints. Puedes:</p>
             <ul>
               <li>Revisar el <em>changelog</em> del repositorio de la API.</li>
-              <li><a class="humano-inline" href="#mentor">Preguntarle a un mentor del equipo</a>.</li>
+              <li><a class="humano-inline" href="#mentor">Preguntarle al mentor senior del equipo</a>.</li>
             </ul>
             <p class="aviso-respuesta" data-fuentes="">📢 Respuesta generada con IA sin fuentes: no la uses para tomar decisiones sin verificarla.</p>
           </div>
@@ -133,7 +133,7 @@
           <div class="mensaje asistente derivar">
             <p class="titulo-msg" id="delicado-titulo">🔒 No compartas credenciales aquí.</p>
             <p id="delicado-texto">Si ya expusiste esa contraseña en algún lugar, cámbiala. Un problema con datos de producción lo revisa una persona del equipo.</p>
-            <a class="humano" href="#mentor">🙋 Hablar ahora con un mentor</a>
+            <a class="humano" href="#mentor">🙋 Hablar ahora con el mentor senior</a>
           </div>
         </section>
 
@@ -142,7 +142,7 @@
           <div class="mensaje asistente derivar tarjeta-mentor">
             <div class="avatar" aria-hidden="true">🙋</div>
             <div>
-              <p class="titulo-msg">Te conectamos con un mentor senior.</p>
+              <p class="titulo-msg">Te conectamos con el mentor senior de turno.</p>
               <p>Escríbele por el canal <code>#ayuda-dev</code> o en el horario de atención: lunes a viernes, 2:00 a 4:00 p. m.</p>
               <a class="volver" href="#vacio">Volver al asistente</a>
             </div>
@@ -153,10 +153,11 @@
       <!-- Formulario de consulta: campo claro con ejemplo, estilo línea de comandos -->
       <form class="consulta" action="#cargando">
         <label for="pregunta">Tu pregunta</label>
+        <p class="aviso-campo" id="aviso-campo">⚠ Respondo con IA y puedo fallar: no ejecuto código ni decido por ti. No pegues contraseñas ni datos personales.</p>
         <div class="fila">
           <span class="prompt" aria-hidden="true">›</span>
           <input id="pregunta" name="pregunta" type="text"
-                 placeholder="Ej.: ¿Cómo centro un div con flexbox?" autocomplete="off">
+                 placeholder="Ej.: ¿Cómo centro un div con flexbox?" autocomplete="off" aria-describedby="aviso-campo">
           <button type="submit">Enviar <kbd>Enter</kbd></button>
         </div>
       </form>

@@ -138,7 +138,7 @@ function pintarNoSabe(titulo, texto) {
   const lista = el("ul");
   lista.append(el("li", "", "Reformular la pregunta con más detalle o con un ejemplo de tu código."));
   const li = el("li");
-  const a = el("a", "humano-inline", "Preguntarle a un mentor del equipo");
+  const a = el("a", "humano-inline", "Preguntarle al mentor senior del equipo");
   a.href = "#mentor";
   li.append(a, document.createTextNode("."));
   lista.append(li);

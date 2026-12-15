@@ -141,15 +141,16 @@ El chat vive dentro de una **ventana de editor de código**, el entorno natural 
 
 ## Checklist semana 1
 
-- [x] Aviso de límites visible (`.aviso`)
+- [x] Aviso de límites que dice qué **no** hace el asistente, arriba y junto al campo de la pregunta (`.aviso`, `.aviso-campo`)
 - [x] Mensaje del dev (`.mensaje.usuario`), alineado a la derecha
 - [x] Respuesta con fuente y enlace (`.fuente`), con bloque de código (`.codigo`)
 - [x] Mensaje de error o «no sé» (`.mensaje.asistente.error`)
 - [x] Formulario con `label`, campo y botón
-- [x] Salida a una persona (`.humano`), siempre visible en la cabecera
+- [x] Salida a una persona (`.humano`), siempre visible en la cabecera y con a quién se contacta: el mentor senior de turno
 - [x] Los cuatro estados: vacío, cargando, respuesta con fuente y error
 - [x] Extra: temas delicados (credenciales, producción) derivados a un mentor
 - [x] Extra: los estados cambian solos en una sola pantalla (solo CSS)
+- [ ] Prueba con otro equipo y lo que corregimos ([guía](docs/prueba-con-otro-equipo.md))
 
 ## Checklist semana 2
 
@@ -170,19 +171,6 @@ El chat vive dentro de una **ventana de editor de código**, el entorno natural 
 
 ## Prueba con otro equipo
 
-**Tarea que les damos:** «Averigua cómo centrar un div con flexbox y comprueba de dónde sale la respuesta. Luego pregunta qué cambió en la v5 de la API interna.»
+📋 Guía, tareas y registro: **[docs/prueba-con-otro-equipo.md](docs/prueba-con-otro-equipo.md)**.
 
-**Reglas:** observar sin ayudar, sin explicar la interfaz, y anotar dónde dudan.
-
-| # | Qué observamos | Dónde dudaron | Cambio que hicimos |
-|---|----------------|---------------|--------------------|
-| 1 |                |               |                    |
-| 2 |                |               |                    |
-| 3 |                |               |                    |
-
-**Preguntas al final:**
-1. ¿Supiste de qué documentación salió la respuesta?
-2. ¿Te diste cuenta de que era una IA y podía fallar?
-3. Si la respuesta no te servía, ¿sabías qué hacer?
-
-Después de corregir, volvemos a probar con la misma tarea.
+**Estado:** ⏳ pendiente. La sección «Lo que corregimos después de la prueba» se completa con los resultados reales del otro equipo.

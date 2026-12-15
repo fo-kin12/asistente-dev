@@ -512,7 +512,15 @@ body:has(#mentor:target) .paso-6 { background: rgba(123, 99, 255, .18); color: v
   border-top: 1px solid var(--linea);
   background: #19164a;
 }
-.consulta label { display: block; font-size: .82rem; color: var(--tenue); margin-bottom: .45rem; }
+.consulta label { display: block; font-size: .82rem; color: var(--tenue); margin-bottom: .3rem; }
+/* Aviso de límites junto al campo: qué NO hace el asistente */
+.aviso-campo {
+  margin: 0 0 .5rem;
+  font-size: .78rem;
+  line-height: 1.4;
+  color: #ffe2a8;
+}
+.aviso strong { color: #fff1d1; }
 .fila {
   display: flex;
   align-items: center;
