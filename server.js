@@ -32,7 +32,9 @@ function cargarEnv(archivo) {
   return true;
 }
 const RUTA_ENV = path.join(__dirname, ".env");
-const ENV_ENCONTRADO = cargarEnv(RUTA_ENV);
+// Las pruebas (tests/servidor.test.js) piden ignorar el .env para no usar
+// nunca tu clave real ni gastar créditos.
+const ENV_ENCONTRADO = process.env.ASISTENTE_IGNORAR_ENV ? false : cargarEnv(RUTA_ENV);
 
 const CONFIG = {
   clave:   process.env.ANTHROPIC_API_KEY || "",
