@@ -81,7 +81,7 @@ function elegir(opciones, pesos, minimo) {
 |--------|:-:|:-:|
 | A. Claude por API directa | **4,00** | ✅ |
 | B. Abierto en servidor propio | 3,70 | ✅ |
-| C. Abierto vía intermediario (ZDR) | 3,50 | ❌ |
+| C. Abierto vía intermediario (ZDR) · *estimado, sin ejecutar* | 3,50 | ❌ |
 
 **Decisión:** mantener **A**. Gana con nuestros pesos, y su riesgo (el código sale a un tercero) ya lo reducen las reglas de la semana 2. Si un equipo exigiera que su código no salga de su red, ganaría **B** (escenario «Código propietario de empresa»: 4,20 frente a 4,00).
 

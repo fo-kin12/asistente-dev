@@ -85,7 +85,7 @@ node tests/reglas.test.js
 |---|:-:|:-:|
 | **A. Claude por API directa (la actual)** | **4,00** | ✅ |
 | B. Modelo abierto en servidor propio | 3,70 | ✅ |
-| C. Modelo abierto vía intermediario (ZDR) | 3,50 | ❌ |
+| C. Modelo abierto vía intermediario (ZDR) · *estimado* | 3,50 | ❌ |
 
 Pesos: calidad 0,35 · privacidad 0,35 · costo 0,15 · latencia 0,15. **Decisión:** mantener Claude. Si el código de un equipo no pudiera salir de su red, ganaría el modelo en servidor propio.
 

@@ -27,6 +27,8 @@ npm run matriz   # o: node js/matriz.js
 | B | Modelo abierto en servidor propio | Abierto / local | Un modelo de pesos abiertos de tamaño medio (familia Qwen, Gemma o Llama) servido con Ollama |
 | C | Modelo abierto vía intermediario | Intermediario | El mismo tipo de modelo, consumido por un intermediario como OpenRouter con *Zero Data Retention* (ZDR) |
 
+> **De dónde salen los modelos abiertos (B y C):** de **Hugging Face**, el repositorio principal de modelos de pesos abiertos. Allí se publican las familias Qwen, Gemma o Llama con su licencia y su tarjeta de modelo; para B se descarga uno de ahí y se sirve con Ollama, y en C el intermediario ya los tiene alojados. Antes de elegir uno revisamos su licencia (uso comercial) y su tamaño frente a nuestro hardware.
+
 > **Alternativa regional para la próxima ronda:** Latam-GPT (lanzado en febrero de 2026, modelo abierto de 70B basado en Llama 3.1 y entrenado con datos de la región). Interesa por el español y el contexto latinoamericano, pero por su tamaño exige un servidor potente.
 
 ## 3. Criterios, escala y pesos
@@ -51,7 +53,7 @@ Cada opción se puntúa de **1 a 5**. En **costo** y **latencia**, 5 = más bara
 |--------|:-:|:-:|:-:|:-:|:-:|:-:|
 | **A. Comercial por API directa (Claude)** | 4 → 1,40 | 3 → 0,45 | 4 → 1,40 | 5 → 0,75 | **4,00** | ✅ |
 | B. Abierto en servidor propio | 3 → 1,05 | 3 → 0,45 | 5 → 1,75 | 3 → 0,45 | **3,70** | ✅ |
-| C. Abierto vía intermediario (ZDR) | 4 → 1,40 | 4 → 0,60 | 3 → 1,05 | 3 → 0,45 | **3,50** | ❌ |
+| C. Abierto vía intermediario (ZDR) · *estimado* | 4 → 1,40 | 4 → 0,60 | 3 → 1,05 | 3 → 0,45 | **3,50** | ❌ |
 
 Cálculo de A: 4 × 0,35 + 3 × 0,15 + 4 × 0,35 + 5 × 0,15 = 1,40 + 0,45 + 1,40 + 0,75 = **4,00**.
 
