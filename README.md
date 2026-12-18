@@ -171,21 +171,26 @@ El chat vive dentro de una **ventana de editor de código**, el entorno natural 
 - [x] Aviso de límites que dice qué **no** hace el asistente, arriba y junto al campo de la pregunta (`.aviso`, `.aviso-campo`)
 - [x] Mensaje del dev (`.mensaje.usuario`), alineado a la derecha
 - [x] Respuesta con fuente y enlace (`.fuente`), con bloque de código (`.codigo`)
-- [x] Mensaje de error o «no sé» (`.mensaje.asistente.error`)
+- [x] Mensaje de error o «no sé» (`.mensaje.asistente.error`), con botón **Reintentar** en los errores de conexión o del servicio
 - [x] Formulario con `label`, campo y botón
 - [x] Salida a una persona (`.humano`), siempre visible en la cabecera y con a quién se contacta: el mentor senior de turno
 - [x] Los cuatro estados: vacío, cargando, respuesta con fuente y error
 - [x] Extra: temas delicados (credenciales, producción) derivados a un mentor
 - [x] Extra: los estados cambian solos en una sola pantalla (solo CSS)
-- [ ] Prueba con otro equipo y lo que corregimos ([guía](docs/prueba-con-otro-equipo.md))
+- [x] Guía de la prueba con otro equipo, con las tareas del ejercicio (cohorte y fecha de entrega) y 3 adaptadas ([guía](docs/prueba-con-otro-equipo.md))
+- [ ] Prueba hecha con otro equipo, con lo que corregimos y la segunda ronda (la hacen personas)
 
 ## Checklist semana 2
 
 - [x] Tres situaciones evaluadas: dato privado, respuesta sesgada y recomendación de alto impacto ([DECISIONES.md](DECISIONES.md))
-- [x] Oculta correo, celular colombiano y documento (sin tocar números cortos)
-- [x] Detecta temas de alto impacto y deriva a una persona
+- [x] Oculta correo, celular (también con `+57`, espacios o guiones), documento (también con puntos), tarjeta, contraseñas (también dichas en frase) y tokens, sin tocar números cortos
+- [x] Detecta alto impacto (salud, dinero, notas, decisiones sobre personas, producción y credenciales) y deriva a una persona, sin derivar dudas técnicas normales como «build de producción»
+- [x] La pantalla dice qué se guarda: no guardamos las preguntas (consentimiento y privacidad)
 - [x] El aviso cuenta y nombra las fuentes; sin fuentes, advierte
-- [x] Las reglas funcionan en la interfaz y tienen pruebas
+- [x] El prompt ordena evaluar solo el código, sin nombre, género, edad ni origen
+- [x] Prueba de sesgo automatizada en la capa de reglas ([docs/prueba-sesgo.md](docs/prueba-sesgo.md))
+- [ ] Prueba de sesgo con el modelo real (`npm run sesgo`, necesita la clave de la API)
+- [x] Las reglas funcionan en la interfaz y en el servidor, y tienen pruebas (`npm test`)
 
 ## Checklist semana 3
 
@@ -195,6 +200,10 @@ El chat vive dentro de una **ventana de editor de código**, el entorno natural 
 - [x] Análisis de sensibilidad: con otros pesos cambia la decisión
 - [x] Prueba con la misma plantilla de prompt y los cinco casos del Trayecto 1
 - [x] Casos ejecutados: Claude Haiku 9/10 (1,9 s) y Gemma 26B 9/10 (18,8 s); el intermediario sigue estimado
+- [x] Hugging Face como origen de los modelos abiertos y alternativa regional (Latam-GPT)
+- [x] Lo aprendido en el caso 4 se aplicó: el prompt pide precisar las preguntas ambiguas
+- [x] Se conservan los cinco casos del clan y se suman 3 adaptados a Asistente Dev
+- [ ] Casos 6 a 8 ejecutados con el prompt real (`npm run casos`, necesita la clave de la API)
 
 ## Prueba con otro equipo
 
