@@ -96,22 +96,28 @@ npm run matriz   # puntajes, ranking y elección en 5 escenarios de pesos
 ## Estructura
 
 ```
-asistente-ia/
-├── server.js           # servidor: reglas + conexión segura con Claude
-├── .env.example        # plantilla para tu clave (el .env real no se sube)
-├── diagnostico.js      # npm run diagnostico: revisa la conexión con Claude
-├── package.json        # npm start / npm test / npm run diagnostico
-├── index.html          # la interfaz (estados, formulario, reglas visibles)
-├── css/styles.css      # diseño y ciclo automático de estados (solo CSS)
-├── js/reglas.js        # semana 2: protegerDatos, requiereHumano, aviso
-├── js/app.js           # conecta el formulario con las reglas y con el servidor
-├── js/matriz.js        # semana 3: matriz de selección de proveedor
-├── tests/reglas.test.js
-├── DECISIONES.md       # semana 2: evidencia (lista de decisiones)
-├── MATRIZ_SELECCION.md # semana 3: evidencia (matriz de selección)
+asistente-dev/
+├── server.js                 # servidor: reglas + conexión segura con Claude (prompt SISTEMA)
+├── .env.example              # plantilla para tu clave (el .env real no se sube)
+├── diagnostico.js            # npm run diagnostico: revisa la conexión con Claude
+├── package.json              # npm start / npm test / npm run diagnostico / sesgo / matriz
+├── LICENSE                   # MIT
+├── index.html                # la interfaz (estados, formulario, reglas y avisos visibles)
+├── css/styles.css            # diseño y ciclo automático de estados (solo CSS)
+├── js/reglas.js              # semana 2: protegerDatos, requiereHumano, motivoHumano, aviso
+├── js/app.js                 # conecta el formulario con las reglas y el servidor (+ Reintentar)
+├── js/matriz.js              # semana 3: matriz de selección de proveedor
+├── tests/
+│   ├── reglas.test.js        # reglas de privacidad, alto impacto, aviso y sesgo (npm test)
+│   ├── servidor.test.js      # interpretar() y rutas, sin clave de API (npm test)
+│   └── sesgo-modelo.js       # npm run sesgo: sesgo con el modelo real (necesita clave)
+├── DECISIONES.md             # semana 2: evidencia (lista de decisiones)
+├── MATRIZ_SELECCION.md       # semana 3: evidencia (matriz de selección)
 ├── README.md
 └── docs/
     ├── presentacion-semana1.pdf
+    ├── prueba-con-otro-equipo.md   # semana 1: guía y registro de la prueba con otro equipo
+    ├── prueba-sesgo.md             # semana 2: resultados de la prueba de sesgo
     └── bitacora-semana3.md
 ```
 
