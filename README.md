@@ -1,5 +1,8 @@
 # Asistente Dev · Maqueta (Semana 1)
 
+🌐 **Demo en vivo (GitHub Pages, modo maqueta):** https://fo-kin12.github.io/asistente-dev/  
+Para respuestas reales de Claude, clona el repositorio y sigue [Conectar Claude](#-conectar-claude-respuestas-reales).
+
 Prototipo en HTML y CSS de un **asistente de conocimiento para desarrolladores**: responde dudas de programación (HTML, CSS, JavaScript, Git, bases de datos) citando la documentación oficial. Todavía no hay un modelo conectado: es la maqueta.
 
 Abre la carpeta en VS Code, haz clic derecho en `index.html` → **Open with Live Server** (o ábrelo en el navegador) y mira cómo los estados **cambian solos cada 4 segundos** en la misma pantalla (vacío → cargando → respuesta → error → tema delicado → mentor), solo con CSS. **Escribe una pregunta** para probar las reglas de uso responsable de la semana 2. Para que responda Claude de verdad, mira [Conectar Claude](#-conectar-claude-respuestas-reales). Toca un paso del indicador para dejarlo fijo y **▶ Reproducir solo** para volver al ciclo.
