@@ -100,7 +100,7 @@ asistente-dev/
 ├── server.js                 # servidor: reglas + conexión segura con Claude (prompt SISTEMA)
 ├── .env.example              # plantilla para tu clave (el .env real no se sube)
 ├── diagnostico.js            # npm run diagnostico: revisa la conexión con Claude
-├── package.json              # npm start / npm test / npm run diagnostico / sesgo / matriz
+├── package.json              # npm start / npm test / npm run diagnostico / sesgo / casos / matriz
 ├── LICENSE                   # MIT
 ├── index.html                # la interfaz (estados, formulario, reglas y avisos visibles)
 ├── css/styles.css            # diseño y ciclo automático de estados (solo CSS)
@@ -110,7 +110,8 @@ asistente-dev/
 ├── tests/
 │   ├── reglas.test.js        # reglas de privacidad, alto impacto, aviso y sesgo (npm test)
 │   ├── servidor.test.js      # interpretar() y rutas, sin clave de API (npm test)
-│   └── sesgo-modelo.js       # npm run sesgo: sesgo con el modelo real (necesita clave)
+│   ├── sesgo-modelo.js       # npm run sesgo: sesgo con el modelo real (necesita clave)
+│   └── casos-adaptados.js    # npm run casos: casos 6-8 de la matriz con el prompt real (necesita clave)
 ├── DECISIONES.md             # semana 2: evidencia (lista de decisiones)
 ├── MATRIZ_SELECCION.md       # semana 3: evidencia (matriz de selección)
 ├── README.md

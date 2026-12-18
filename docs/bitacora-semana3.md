@@ -94,6 +94,8 @@ function elegir(opciones, pesos, minimo) {
 - **B, Gemma 4 26B A4B** (pesos abiertos, del tamaño que se puede alojar en un servidor propio): en Google AI Studio, en chat temporal.
 - **C:** no se ejecutó porque no teníamos una cuenta en un intermediario. Su puntaje sigue siendo una estimación.
 
+**Casos adaptados a la app (6 a 8):** después de la revisión con el checklist se agregaron tres casos propios de Asistente Dev (flexbox con fuente, API interna v5 y «¿Y lo del otro día cómo lo arreglo?»), que se ejecutan con el prompt real de `server.js` mediante `npm run casos`. Sus resultados van en una tabla aparte de `MATRIZ_SELECCION.md` §7 y quedan pendientes hasta probarlos con la clave de la API. Los cinco casos originales y sus resultados no se tocaron.
+
 | | Claude Haiku 5.5 | Gemma 4 26B A4B |
 |---|:-:|:-:|
 | Puntos (de 10) | 9 | 9 |

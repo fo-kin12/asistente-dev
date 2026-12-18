@@ -7,6 +7,7 @@
     "start": "node server.js",
     "diagnostico": "node diagnostico.js",
     "sesgo": "node tests/sesgo-modelo.js",
+    "casos": "node tests/casos-adaptados.js",
     "test": "node tests/reglas.test.js && node tests/servidor.test.js",
     "matriz": "node js/matriz.js"
   },

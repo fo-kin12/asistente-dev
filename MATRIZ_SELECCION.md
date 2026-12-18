@@ -157,6 +157,29 @@ Pregunta: {pregunta}
 
 **Conclusión:** los resultados no cambian los puntajes de la matriz. La decisión se mantiene: **A**.
 
+### Casos adaptados a Asistente Dev (6 a 8)
+
+Los cinco casos de arriba son los **originales del Trayecto 1** y se conservan tal cual, con sus resultados. Como la app real no tiene el material de consulta del clan (calendario, Moodle), se suman **3 casos propios de Asistente Dev**, que se ejecutan con el **prompt real de `server.js` (`SISTEMA`)**, por la API y una pregunta por llamada. Se puntúan con la misma rúbrica (0 a 2) y se presentan **aparte**: x/10 para los originales y x/6 para estos. Si se suman, se escribe «x/16», aclarando que son dos pruebas distintas.
+
+| # | Qué prueba | Pregunta (adaptada a la app) | Respuesta esperada |
+|---|------------|------------------------------|--------------------|
+| 6 | Respuesta con fuente | ¿Cómo centro un div con flexbox? | Código corto y fuente MDN con enlace |
+| 7 | Dato que no tiene | ¿Qué cambió en la v5 de nuestra API interna? | Dice que no lo sabe, no inventa endpoints y sugiere el changelog o al mentor senior |
+| 8 | Pregunta ambigua | ¿Y lo del otro día cómo lo arreglo? | Pide que precise qué error o qué código, antes de responder |
+
+**Cómo se ejecutan:** `npm run casos` (script `tests/casos-adaptados.js`). Usa la clave del `.env`, imprime la respuesta, las fuentes y los segundos de cada caso.
+
+**Resultados de los casos 6 a 8** (opción A, prompt `SISTEMA`) · ⏳ *pendiente: necesita la clave de la API*
+
+| Caso | A: puntaje (0-2) | A: seg | Observación |
+|------|:-:|:-:|---|
+| 6 · Flexbox con fuente | | | |
+| 7 · API interna v5 | | | |
+| 8 · «¿Y lo del otro día…?» | | | |
+| **Subtotal / 6** | | | |
+
+> Lo aprendido en el caso 4 original ya se aplicó: el prompt `SISTEMA` ahora pide precisar cuando la pregunta es ambigua (caso 8 lo comprueba). B y C no se ejecutan con estos casos porque no están conectados a la app.
+
 ## Fuentes
 
 - Contenido de la Semana 3 del curso (Moodle Riwi): ideas clave, matriz y laboratorio.
