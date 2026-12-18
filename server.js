@@ -51,7 +51,8 @@ function problemasDeConfig() {
   if (typeof fetch !== "function" || mayor < 18) {
     p.push(`Tu Node.js es la versión ${process.versions.node}. Necesitas la 18 o superior: descárgala en https://nodejs.org`);
   }
-  if (!ENV_ENCONTRADO) {
+  // Sin .env solo es problema si la clave tampoco llegó como variable de entorno
+  if (!ENV_ENCONTRADO && !CONFIG.clave) {
     if (fs.existsSync(RUTA_ENV + ".txt")) {
       p.push("El archivo se llama «.env.txt». Renómbralo a «.env» (Windows oculta la extensión .txt).");
     } else {
