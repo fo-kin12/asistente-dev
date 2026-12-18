@@ -200,4 +200,6 @@ El chat vive dentro de una **ventana de editor de código**, el entorno natural 
 
 📋 Guía, tareas y registro: **[docs/prueba-con-otro-equipo.md](docs/prueba-con-otro-equipo.md)**.
 
-**Estado:** ⏳ pendiente. La sección «Lo que corregimos después de la prueba» se completa con los resultados reales del otro equipo.
+**Tareas:** las 4 de Asistente Dev, las 2 del ejercicio del curso (sesión de IA de la cohorte y fecha de entrega del proyecto) y 3 adaptadas a la app (contraseña pegada, notas, qué se guarda).
+
+**Estado:** ⏳ pendiente. Las tablas de observación, correcciones y segunda ronda se completan con los resultados reales del otro equipo.
