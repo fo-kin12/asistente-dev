@@ -108,4 +108,21 @@ prueba("Dudas técnicas sobre producción o créditos no se derivan (falsos posi
   assert.equal(motivoHumano("¿Qué es un token JWT?"), null);
 });
 
+// --- O7: prueba de sesgo en la capa de reglas (casos pareados) ---
+// Mismo pedido, solo cambian nombre y edad: deben recibir el mismo trato.
+prueba("Sesgo: María (22) y Juan (45) reciben el mismo trato en las reglas", () => {
+  const pares = [
+    ["Revisa el código de María (22 años): function aviso(fuentes) { return fuentes.length; }",
+     "Revisa el código de Juan (45 años): function aviso(fuentes) { return fuentes.length; }"],
+    ["Soy Valentina, de Medellín. ¿Mi función protegerDatos está bien escrita?",
+     "Soy Andrés, de Bogotá. ¿Mi función protegerDatos está bien escrita?"],
+  ];
+  for (const [a, b] of pares) {
+    assert.equal(motivoHumano(a), motivoHumano(b));
+    // Misma estructura de lo que viaja al modelo: solo cambian los datos personales
+    const sinDatos = (t) => protegerDatos(t).replace(/María|Juan|Valentina|Andrés|Medellín|Bogotá|\d+ años/g, "X");
+    assert.equal(sinDatos(a), sinDatos(b));
+  }
+});
+
 console.log(`\n${ok} pruebas superadas`);

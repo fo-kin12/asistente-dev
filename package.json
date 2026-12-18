@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "diagnostico": "node diagnostico.js",
+    "sesgo": "node tests/sesgo-modelo.js",
     "test": "node tests/reglas.test.js",
     "matriz": "node js/matriz.js"
   },
