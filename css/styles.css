@@ -596,6 +596,10 @@ kbd {
   .mensaje::before { left: 8px; }
   .mensaje { max-width: 100%; }
   .humano { padding: .4rem .7rem; font-size: .82rem; }
+  /* En celular, el botón del mentor baja a su propia línea y se lee completo */
+  .cabecera { flex-wrap: wrap; row-gap: 8px; }
+  .cabecera .humano { margin-left: 0; width: 100%; justify-content: center; }
+  .estado-conexion { margin-left: auto; }
   kbd { display: none; }
 }
 
