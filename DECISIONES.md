@@ -72,11 +72,12 @@
 
 **Decisión:**
 1. En temas de **salud, dinero, notas y permanencia, decisiones sobre personas, y cambios en producción**, el asistente **informa y deriva a una persona; nunca decide**.
-2. No se consulta al modelo: se muestra el estado «Tema delicado» con el botón **Hablar ahora con un mentor**.
+2. No se consulta al modelo: se muestra el estado «Tema delicado» con el botón **Hablar ahora con el mentor senior**.
 3. Ante la duda, derivamos: un falso positivo solo cuesta hablar con un mentor; un falso negativo puede hacer daño.
-4. Las dudas técnicas normales **no** se derivan: «¿qué es un token JWT?» o «¿cómo hasheo una contraseña?» se responden con normalidad.
+4. Las dudas técnicas normales **no** se derivan: «¿qué es un token JWT?», «¿cómo hasheo una contraseña?» o «¿cómo hago un build de producción con Vite?» se responden con normalidad.
+5. Por eso la lista usa **frases de riesgo real**, no palabras sueltas: «en producción», «datos de producción», «base de datos de producción», «subir a producción», «deploy to production», «DROP TABLE», «borrar la base»; y para salud, dinero y personas, frases como «me duele», «ibuprofeno», «un crédito», «salario», «lo echo del equipo».
 
-**Regla en código:** `requiereHumano(pregunta)` busca en la lista `ALTO_IMPACTO` (sin importar mayúsculas ni tildes) y `motivoHumano()` elige el mensaje: `"seguridad"` o `"alto-impacto"`.
+**Regla en código:** `requiereHumano(pregunta)` busca en la lista `ALTO_IMPACTO` (sin importar mayúsculas ni tildes); la sublista `SEGURIDAD` (credenciales y producción) hace que `motivoHumano()` devuelva `"seguridad"`; lo demás es `"alto-impacto"`.
 
 ---
 

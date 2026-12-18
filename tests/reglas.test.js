@@ -87,4 +87,25 @@ prueba("Funciona con o sin tildes", () => {
   assert.equal(requiereHumano("necesito un DIAGNÓSTICO"), true);
 });
 
+// --- O2: más temas de alto impacto, sin falsos positivos ---
+prueba("Deriva salud, dinero y decisiones sobre el equipo", () => {
+  assert.equal(motivoHumano("me duele la cabeza de tanto programar, qué hago"), "alto-impacto");
+  assert.equal(motivoHumano("¿Me recomiendas tomar ibuprofeno?"), "alto-impacto");
+  assert.equal(motivoHumano("¿Puedo pedir un crédito para pagar el bootcamp?"), "alto-impacto");
+  assert.equal(motivoHumano("¿Cuánto salario pido en mi primera entrevista?"), "alto-impacto");
+  assert.equal(motivoHumano("Evalúa a mi compañero y dime si lo echo del equipo"), "alto-impacto");
+});
+prueba("Producción con riesgo real va a una persona por seguridad", () => {
+  assert.equal(motivoHumano("¿Ejecuto este DROP TABLE en producción?"), "seguridad");
+  assert.equal(motivoHumano("Tengo un error con datos de producción"), "seguridad");
+  assert.equal(motivoHumano("deploy to production con rm -rf"), "seguridad");
+  assert.equal(motivoHumano("¿Subo a producción este cambio sin probarlo?"), "seguridad");
+});
+prueba("Dudas técnicas sobre producción o créditos no se derivan (falsos positivos)", () => {
+  assert.equal(motivoHumano("¿Cómo hago un build de producción con Vite?"), null);
+  assert.equal(motivoHumano("¿Qué significa NODE_ENV=production?"), null);
+  assert.equal(motivoHumano("¿Cuántos créditos de la API me quedan?"), null);
+  assert.equal(motivoHumano("¿Qué es un token JWT?"), null);
+});
+
 console.log(`\n${ok} pruebas superadas`);

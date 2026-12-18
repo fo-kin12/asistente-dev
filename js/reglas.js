@@ -54,20 +54,32 @@ function contarOcultos(texto) {
 //    Si dudamos, derivamos: un falso positivo solo cuesta
 //    hablar con un mentor; un falso negativo puede hacer daño.
 // ---------------------------------------------------------
+// Desarrollo: compartir credenciales o tocar producción.
+// Ojo: «token», «password» o «producción» solos son dudas técnicas normales
+// («¿qué es un token JWT?», «¿cómo hago un build de producción con Vite?»),
+// por eso buscamos frases de riesgo real, no palabras sueltas.
+const SEGURIDAD = [
+  // Credenciales
+  "mi contraseña", "la contraseña de", "te paso la clave",
+  // Tocar producción (español)
+  "en produccion", "base de datos de produccion", "datos de produccion",
+  "subir a produccion", "subo a produccion", "subimos a produccion",
+  "drop table", "borrar la base",
+  // Tocar producción (inglés, como lo escriben muchos devs)
+  "to production", "in production", "production database", "prod database"
+];
+
 const ALTO_IMPACTO = [
   // Salud
-  "dolor", "medicamento", "sintoma", "diagnostico",
+  "dolor", "me duele", "medicamento", "ibuprofeno", "pastilla", "sintoma", "diagnostico",
   // Educación y permanencia
   "notas", "sacar del", "expulsar", "retirarme",
-  // Dinero
-  "dinero", "prestamo", "invertir",
-  // Decisiones sobre personas
-  "despedir", "contratar a",
-  // Desarrollo: compartir credenciales o tocar producción.
-  // Ojo: «token» o «password» solos son dudas técnicas normales
-  // («¿qué es un token JWT?»), por eso buscamos frases concretas.
-  "mi contraseña", "la contraseña de", "te paso la clave",
-  "produccion", "drop table", "borrar la base"
+  // Dinero («crédito» con artículo: «créditos de la API» no es dinero personal)
+  "dinero", "prestamo", "invertir", "un credito", "pedir credito", "salario",
+  // Decisiones sobre personas del equipo
+  "despedir", "contratar a", "lo echo del equipo", "echarlo del equipo", "evaluar a mi compañero",
+  // Seguridad y producción
+  ...SEGURIDAD
 ];
 
 // Minúsculas y sin tildes: «Diagnóstico» y «diagnostico» cuentan igual
@@ -82,8 +94,6 @@ function requiereHumano(pregunta) {
 
 // Para elegir el mensaje correcto: ¿seguridad (credenciales/producción)
 // o alto impacto general? Si el texto traía una clave, es seguridad.
-const SEGURIDAD = ["mi contraseña", "la contraseña de", "te paso la clave",
-                   "produccion", "drop table", "borrar la base"];
 function motivoHumano(pregunta) {
   const texto = normalizar(pregunta);
   const traeClave = protegerDatos(pregunta).includes("[clave]");
@@ -107,5 +117,5 @@ function aviso(fuentes) {
 
 // Disponible en el navegador (window) y en Node (pruebas)
 if (typeof module !== "undefined") {
-  module.exports = { protegerDatos, contarOcultos, requiereHumano, motivoHumano, aviso, ALTO_IMPACTO };
+  module.exports = { protegerDatos, contarOcultos, requiereHumano, motivoHumano, aviso, ALTO_IMPACTO, SEGURIDAD };
 }
