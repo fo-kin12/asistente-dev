@@ -257,6 +257,14 @@ document.addEventListener("click", async (e) => {
 
 // ---------- ¿Hay servidor con Claude? ----------
 async function revisarConexion() {
+  // En GitHub Pages no hay servidor (solo archivos estáticos): es la demo de la maqueta.
+  // Las respuestas reales necesitan clonar el repo y ejecutar node server.js con tu clave.
+  if (location.hostname.endsWith("github.io")) {
+    conectado = false;
+    insignia.textContent = "○ Demo en GitHub Pages";
+    insignia.title = "Demo de la maqueta: para respuestas reales de Claude, clona el repositorio y ejecuta node server.js con tu clave en .env";
+    return;
+  }
   try {
     const r = await fetch("/api/estado");
     const d = r.ok ? await r.json() : null;
