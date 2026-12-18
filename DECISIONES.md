@@ -87,7 +87,7 @@
 |---|---|---|
 | **Divulgación** | Siempre se dice que la respuesta la generó una IA. Nadie debe creer que habla con una persona. | Aviso fijo en la cabecera + `aviso(fuentes)` bajo cada respuesta |
 | **Explicabilidad** | Cada respuesta cita sus fuentes; sin fuentes, se advierte que no se use para decidir. | `aviso([])` → «sin fuentes: no la uses para tomar decisiones sin verificarla» |
-| **Consentimiento** | No se usan conversaciones, código ni datos de nadie para entrenar o guardar sin que lo sepa y lo acepte. | Política del producto (próximas semanas: backend) |
+| **Consentimiento** | No se usan conversaciones, código ni datos de nadie para entrenar o guardar sin que lo sepa y lo acepte. Hoy **no guardamos nada**: el servidor no escribe ni registra preguntas, y la pantalla lo dice junto al campo. Si algún día se guardaran (por ejemplo, para evaluar el asistente), se pedirá aceptación explícita antes. | Texto `#aviso-datos` en `index.html`; `server.js` sin persistencia (solo registra errores) |
 | **Control humano** | El botón «Hablar con un mentor» está visible en todas las pantallas. | `.humano` en la cabecera |
 | **Privacidad desde el diseño** | Solo se pide lo necesario; los datos se protegen antes de salir del navegador. | `protegerDatos()` se ejecuta antes de cualquier envío |
 

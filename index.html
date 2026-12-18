@@ -154,10 +154,11 @@
       <form class="consulta" action="#cargando">
         <label for="pregunta">Tu pregunta</label>
         <p class="aviso-campo" id="aviso-campo">⚠ Respondo con IA y puedo fallar: no ejecuto código ni decido por ti. No pegues contraseñas ni datos personales.</p>
+        <p class="aviso-datos" id="aviso-datos">🔒 No guardamos tus preguntas: este servidor no las escribe ni las registra. Tu código y tus logs se envían a Claude (Anthropic) solo para responder, con los datos sensibles ya ocultos, y las credenciales nunca se envían.</p>
         <div class="fila">
           <span class="prompt" aria-hidden="true">›</span>
           <input id="pregunta" name="pregunta" type="text"
-                 placeholder="Ej.: ¿Cómo centro un div con flexbox?" autocomplete="off" aria-describedby="aviso-campo">
+                 placeholder="Ej.: ¿Cómo centro un div con flexbox?" autocomplete="off" aria-describedby="aviso-campo aviso-datos">
           <button type="submit">Enviar <kbd>Enter</kbd></button>
         </div>
       </form>

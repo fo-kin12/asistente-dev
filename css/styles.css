@@ -521,6 +521,8 @@ body:has(#mentor:target) .paso-6 { background: rgba(123, 99, 255, .18); color: v
   color: #ffe2a8;
 }
 .aviso strong { color: #fff1d1; }
+/* Qué pasa con los datos del dev (privacidad y consentimiento) */
+.aviso-datos { margin: -.2rem 0 .5rem; font-size: .74rem; line-height: 1.4; color: var(--tenue); }
 .fila {
   display: flex;
   align-items: center;
