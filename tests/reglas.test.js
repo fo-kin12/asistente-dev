@@ -49,6 +49,24 @@ prueba("Oculta tokens con prefijo", () => {
   assert.equal(protegerDatos("uso sk-abc123DEF456ghi789 en el fetch"), "uso [clave] en el fetch");
   assert.equal(protegerDatos("token ghp_A1b2C3d4E5f6G7h8I9"), "token [clave]");
 });
+// --- O1: más datos sensibles, con frases de un dev ---
+prueba("Oculta contraseñas dichas en lenguaje natural", () => {
+  assert.equal(protegerDatos("mi password es hunter2 y no conecta a la base"), "mi password: [clave] y no conecta a la base");
+  assert.equal(motivoHumano("mi password es hunter2 y no conecta a la base"), "seguridad");
+});
+prueba("Oculta celular con +57, espacios o guiones", () => {
+  assert.equal(protegerDatos("el cliente con cel +57 300 123 4567 reporta el error"), "el cliente con cel [celular] reporta el error");
+  assert.equal(protegerDatos("llamar al 300-123-4567"), "llamar al [celular]");
+});
+prueba("Oculta documento con puntos", () => {
+  assert.equal(protegerDatos("el usuario con cédula 1.023.456.789 no puede entrar"), "el usuario con cédula [documento] no puede entrar");
+});
+prueba("Oculta números de tarjeta", () => {
+  assert.equal(protegerDatos("log: tarjeta 4111 1111 1111 1111 en el checkout"), "log: tarjeta [tarjeta] en el checkout");
+  assert.equal(protegerDatos("card=4111-1111-1111-1111"), "card=[tarjeta]");
+  assert.equal(contarOcultos("tarjeta 4111111111111111 y ana@riwi.io"), 2);
+});
+
 prueba("Cuenta los datos ocultos", () => {
   assert.equal(contarOcultos("ana@riwi.io y 3001234567"), 2);
   assert.equal(contarOcultos("¿Cómo centro un div?"), 0);

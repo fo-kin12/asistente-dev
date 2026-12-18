@@ -15,7 +15,7 @@
 **Principios en juego:** privacidad (Ley 1581 de 2012), consentimiento, seguridad.
 
 **Decisión:**
-1. Antes de enviar nada al modelo, el asistente **oculta** correos, celulares colombianos, números de documento, contraseñas y tokens.
+1. Antes de enviar nada al modelo, el asistente **oculta** correos, celulares colombianos (también con `+57`, espacios o guiones), números de documento (también con puntos), números de tarjeta, contraseñas (en `CLAVE=valor` o dichas en frase: «mi password es…») y tokens.
 2. Le **avisa al dev** qué protegió: «🔒 Ocultamos 2 datos sensibles antes de enviar tu pregunta».
 3. Si lo que pegó es una **credencial**, no la procesa: le pide cambiarla y lleva el caso a un mentor.
 4. No guarda las conversaciones ni pide datos que no necesita para responder.
@@ -28,7 +28,13 @@
 | `Mi celular es 3001234567` | `Mi celular es [celular]` |
 | `Soy 1023456789, ana@riwi.io` | `Soy [documento], [correo]` |
 | `DB_PASSWORD=Sup3rS3creta!` | `DB_PASSWORD: [clave]` |
+| `mi password es hunter2 y no conecta a la base` | `mi password: [clave] y no conecta a la base` |
+| `el cliente con cel +57 300 123 4567 reporta el error` | `el cliente con cel [celular] reporta el error` |
+| `el usuario con cédula 1.023.456.789 no puede entrar` | `el usuario con cédula [documento] no puede entrar` |
+| `log: tarjeta 4111 1111 1111 1111 en el checkout` | `log: tarjeta [tarjeta] en el checkout` |
 | `Tengo 20 años y 2 proyectos` | *(sin cambios: los números cortos no se tocan)* |
+
+> Limitación conocida: un identificador de 6 a 10 dígitos que no sea un documento (por ejemplo, el id de un pedido) también se oculta. Preferimos eso a dejar pasar un documento real.
 
 ---
 
@@ -87,7 +93,7 @@
 ## Cómo comprobarlo
 
 ```bash
-node tests/reglas.test.js   # 13 pruebas: las 7 del laboratorio y 6 propias
+node tests/reglas.test.js   # pruebas: las 7 del laboratorio y las propias de Asistente Dev
 ```
 
 En la interfaz, escribe en el campo de pregunta:

@@ -19,23 +19,30 @@
 // ---------------------------------------------------------
 function protegerDatos(texto) {
   return texto
-    // Contraseñas y secretos escritos como «password=...», «DB_PASSWORD=...»
-    // o «contraseña: ...» (también variables de entorno con prefijo)
+    // 1) Contraseñas y secretos escritos como «password=...», «DB_PASSWORD=...»
+    //    o «contraseña: ...» (también variables de entorno con prefijo)
     .replace(/\b(\w*(?:contraseña|password|passwd|pwd|secret|api_?key|token))\s*[:=]\s*\S+/gi, "$1: [clave]")
-    // Claves y tokens con prefijos típicos (sk-..., ghp_..., xoxb-...)
+    // 2) Contraseñas dichas en lenguaje natural: «mi password es hunter2»
+    .replace(/\b(contraseña|password|passwd|clave)\s+(?:es|era|seria|sería)\s+\S+/gi, "$1: [clave]")
+    // 3) Claves y tokens con prefijos típicos (sk-..., ghp_..., xoxb-...)
     .replace(/\b(sk|pk|rk|ghp|gho|github_pat|xox[abp])[-_][A-Za-z0-9_-]{10,}/g, "[clave]")
-    // Correos electrónicos
+    // 4) Correos electrónicos
     .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, "[correo]")
-    // Celular colombiano: un 3 y nueve dígitos más (antes que los documentos)
-    .replace(/\b3\d{9}\b/g, "[celular]")
-    // Número de documento: de 6 a 10 dígitos seguidos
+    // 5) Tarjeta: de 13 a 19 dígitos, con o sin espacios o guiones (antes que el documento)
+    .replace(/\b\d(?:[ -]?\d){12,18}\b/g, "[tarjeta]")
+    // 6) Celular colombiano, con o sin +57, con espacios o guiones (antes que el documento)
+    .replace(/(?:\+?57[\s-]?)?\b3\d{2}[\s-]?\d{3}[\s-]?\d{4}\b/g, "[celular]")
+    // 7) Documento con puntos (1.023.456.789) o de 6 a 10 dígitos seguidos.
+    //    Limitación conocida: un id de pedido de 6-10 dígitos también se oculta;
+    //    es preferible a dejar pasar un documento real.
+    .replace(/\b\d{1,3}(?:\.\d{3}){2,3}\b/g, "[documento]")
     .replace(/\b\d{6,10}\b/g, "[documento]");
 }
 
 // Cuántos datos se ocultaron (para avisarle al dev)
 function contarOcultos(texto) {
-  const coincidencias = protegerDatos(texto).match(/\[(clave|correo|celular|documento)\]/g);
-  const yaVenian = texto.match(/\[(clave|correo|celular|documento)\]/g);
+  const coincidencias = protegerDatos(texto).match(/\[(clave|correo|tarjeta|celular|documento)\]/g);
+  const yaVenian = texto.match(/\[(clave|correo|tarjeta|celular|documento)\]/g);
   return (coincidencias ? coincidencias.length : 0) - (yaVenian ? yaVenian.length : 0);
 }
 
