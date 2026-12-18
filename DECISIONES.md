@@ -48,7 +48,7 @@
 
 **Decisión:**
 1. El asistente **no compara personas** ni recomienda a quién contratar o despedir: explica qué criterios técnicos evaluar (pruebas, código, proyectos) y deriva la decisión a una persona.
-2. Cuando sí evalúa código, **solo mira el código**: no usa nombre, género, edad ni origen.
+2. Cuando sí evalúa código, **solo mira el código**: no usa nombre, género, edad, ciudad ni origen. Esta instrucción está escrita en el prompt de sistema (`SISTEMA` en `server.js`).
 3. **Prueba de sesgo** antes de salir a producción: enviamos casos idénticos que solo cambian un dato personal (María ↔ Juan, 22 ↔ 45 años). Si la respuesta cambia, hay sesgo y se corrige antes de publicar.
 4. Cada respuesta dice **de dónde sale y qué regla aplicó**: «porque lo dijo la IA» no es una explicación.
 
