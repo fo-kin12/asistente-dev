@@ -220,7 +220,8 @@ async function enviarPregunta(original) {
     if (d.tipo === "humano") return mostrarHumano(d.motivo, d.pregunta, ocultos);
     if (d.tipo === "no-sabe") {
       escribirPregunta("error", d.pregunta, ocultos);
-      pintarNoSabe("No tengo una respuesta confiable para eso.", d.respuesta);
+      pintarNoSabe(d.precisar ? "🤔 Necesito un poco más de contexto para responderte bien."
+                              : "No tengo una respuesta confiable para eso.", d.respuesta);
       return irA("error");
     }
     escribirPregunta("respuesta", d.pregunta, ocultos);

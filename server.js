@@ -98,12 +98,18 @@ Reglas:
   dilo con honestidad: no inventes funciones, endpoints ni versiones.
 - No tomes decisiones sobre personas (contratar, despedir, evaluar a alguien), salud, dinero o producción:
   informa y recomienda hablar con un mentor.
+- Si la pregunta es ambigua o le falta contexto (por ejemplo, «¿y lo de la v5?» sin decir de qué API,
+  «se me dañó la rama» sin decir qué comando de Git usó, o un error sin la versión de Node), pide que la
+  precise antes de responder: usa "sabe": false, "precisar": true y di en "respuesta" qué dato falta.
+- Si la pregunta no es de programación (por ejemplo, deportes o política), dilo con amabilidad y recuerda
+  en qué temas puedes ayudar: usa "sabe": false.
 - Nunca pidas contraseñas, tokens ni datos personales.
-- Algunos datos de la pregunta pueden venir ocultos como [correo], [celular], [documento] o [clave]: es intencional.
+- Algunos datos de la pregunta pueden venir ocultos como [correo], [celular], [documento], [tarjeta] o [clave]: es intencional.
 
 Responde SOLO con un objeto JSON válido, sin texto antes ni después, con esta forma:
 {"sabe": true, "respuesta": "explicación corta", "codigo": "código o cadena vacía", "lenguaje": "css|js|html|bash|sql|", "fuentes": [{"nombre": "MDN Web Docs · Flexbox", "url": "https://developer.mozilla.org/..."}]}
-Si no sabes: {"sabe": false, "respuesta": "qué no sabes y qué puede hacer el dev", "codigo": "", "lenguaje": "", "fuentes": []}`;
+Si no sabes: {"sabe": false, "respuesta": "qué no sabes y qué puede hacer el dev", "codigo": "", "lenguaje": "", "fuentes": []}
+Si falta contexto: {"sabe": false, "precisar": true, "respuesta": "qué dato necesitas para responder", "codigo": "", "lenguaje": "", "fuentes": []}`;
 
 // ---------- 3. Llamada a la API de Claude ----------
 async function preguntarAClaude(preguntaSegura) {
@@ -155,6 +161,7 @@ function interpretar(texto) {
   })) : [];
   return {
     sabe: obj.sabe !== false,
+    precisar: obj.precisar === true,
     respuesta: String(obj.respuesta || "").slice(0, 4000),
     codigo: String(obj.codigo || "").slice(0, 6000),
     lenguaje: String(obj.lenguaje || "").slice(0, 12),
