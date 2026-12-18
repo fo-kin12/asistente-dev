@@ -67,7 +67,7 @@ Las decisiones se convirtieron en código ([`js/reglas.js`](js/reglas.js)) y el 
 
 | Regla | Función | Qué hace en la interfaz |
 |---|---|---|
-| 🔒 Privacidad | `protegerDatos(texto)` | Oculta correos, celulares, documentos, contraseñas y tokens antes de enviar, y avisa cuántos datos protegió |
+| 🔒 Privacidad | `protegerDatos(texto)` | Oculta correos, celulares, documentos, tarjetas, contraseñas y tokens antes de enviar, y avisa cuántos datos protegió |
 | 🙋 Alto impacto | `requiereHumano(pregunta)` | Salud, dinero, notas, decisiones sobre personas o producción → «Tema delicado» y mentor, sin consultar al modelo |
 | 📢 Divulgación | `aviso(fuentes)` | Bajo cada respuesta: «Respuesta generada con IA a partir de N fuentes: …»; sin fuentes, lo advierte |
 
@@ -151,7 +151,7 @@ El chat vive dentro de una **ventana de editor de código**, el entorno natural 
 [Entra al asistente]
         │
         ▼
-1. VACÍO ── ve el aviso de límites, el botón «Hablar con un mentor» y 3 sugerencias
+1. VACÍO ── ve el aviso de límites, el botón «Hablar con el mentor senior» y 3 sugerencias
         │  escribe en el campo (con ejemplo) o toca una sugerencia
         ▼
 2. CARGANDO ── «Buscando en la documentación…» (nunca pantalla en blanco)
