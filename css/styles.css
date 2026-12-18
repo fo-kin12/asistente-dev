@@ -404,6 +404,19 @@ body:has(#mentor:target) .paso-6 { background: rgba(123, 99, 255, .18); color: v
   cursor: pointer;
 }
 .acciones button:hover { border-color: var(--cian); }
+/* Botón «Reintentar» en los errores de conexión o del servicio */
+.reintentar {
+  margin: .2rem 0 .6rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--tinta);
+  background: var(--cian);
+  border: none;
+  border-radius: 10px;
+  padding: .45rem .9rem;
+  cursor: pointer;
+}
+.reintentar:hover { background: #7df0dd; }
 .separa { flex: 1; }
 
 /* Semana 2: aviso bajo cada respuesta (cómo se generó) */

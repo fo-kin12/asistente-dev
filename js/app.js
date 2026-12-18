@@ -23,6 +23,7 @@ const MAQUETA = {
 };
 
 let conectado = false;   // ¿hay servidor con clave de Claude?
+let ultimaPregunta = "";  // para el botón «Reintentar» (solo en memoria, nunca se guarda)
 
 // Mensajes del estado «tema delicado» según el motivo
 const MENSAJES_HUMANO = {
@@ -131,10 +132,18 @@ function pintarRespuesta(d) {
   caja.append(acciones);
 }
 
-function pintarNoSabe(titulo, texto) {
+// «No sé» honesto o error de conexión/servicio.
+// Con { reintentar: true } (solo errores de conexión o del servicio, nunca en el
+// «no sé») muestra un botón que vuelve a enviar la última pregunta.
+function pintarNoSabe(titulo, texto, { reintentar = false } = {}) {
   const caja = document.querySelector("#error .mensaje.asistente");
   caja.replaceChildren(el("p", "titulo-msg", titulo));
   if (texto) caja.append(el("p", "", texto));
+  if (reintentar && ultimaPregunta) {
+    const boton = el("button", "reintentar", "↻ Reintentar");
+    boton.type = "button";
+    caja.append(boton);
+  }
   const lista = el("ul");
   lista.append(el("li", "", "Reformular la pregunta con más detalle o con un ejemplo de tu código."));
   const li = el("li");
@@ -169,6 +178,12 @@ formulario.addEventListener("submit", async (evento) => {
   const original = campo.value.trim();
   if (!original) { campo.focus(); return; }
   campo.value = "";
+  enviarPregunta(original);
+});
+
+// Todo el recorrido de una pregunta. Se usa al enviar y al tocar «Reintentar».
+async function enviarPregunta(original) {
+  ultimaPregunta = original;
 
   // 1. Privacidad
   const segura = protegerDatos(original);
@@ -198,7 +213,8 @@ formulario.addEventListener("submit", async (evento) => {
 
     if (!r.ok) {
       escribirPregunta("error", segura, ocultos);
-      pintarNoSabe("⚠ " + (d.error || "No pude obtener una respuesta."), "");
+      pintarNoSabe("⚠ " + (d.error || "No pude responder ahora."),
+        "Si el problema sigue, revisa la conexión con npm run diagnostico.", { reintentar: true });
       return irA("error");
     }
     if (d.tipo === "humano") return mostrarHumano(d.motivo, d.pregunta, ocultos);
@@ -212,9 +228,15 @@ formulario.addEventListener("submit", async (evento) => {
     irA("respuesta");
   } catch {
     escribirPregunta("error", segura, ocultos);
-    pintarNoSabe("⚠ Se perdió la conexión con el servidor.", "Revisa que siga corriendo (node server.js) e intenta de nuevo.");
+    pintarNoSabe("⚠ No pude responder ahora: se perdió la conexión con el servidor.",
+      "Revisa que siga corriendo (node server.js) y toca «Reintentar».", { reintentar: true });
     irA("error");
   }
+}
+
+// Botón «Reintentar»: vuelve a enviar la última pregunta
+document.addEventListener("click", (e) => {
+  if (e.target.closest(".reintentar") && ultimaPregunta) enviarPregunta(ultimaPregunta);
 });
 
 // Botones de las respuestas (delegación de eventos)
